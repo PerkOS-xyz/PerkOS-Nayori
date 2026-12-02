@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import LandingMotionController from "../components/LandingMotionController";
 import MotionProvider from "../components/landing/MotionProvider";
 import Hero from "../components/landing/Hero";
@@ -8,6 +9,12 @@ import Enforcement from "../components/landing/Enforcement";
 import BoundaryLedger from "../components/landing/BoundaryLedger";
 import Quickstart from "../components/landing/Quickstart";
 import FinalCta from "../components/landing/FinalCta";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (

@@ -45,9 +45,8 @@ export const metadata: Metadata = {
   applicationName: PRODUCT_FULL_NAME,
   title: PRODUCT_TITLE,
   description: PRODUCT_DESCRIPTION,
-  alternates: {
-    canonical: "/",
-  },
+  // The canonical URL is set per page (the home page sets "/"); a root value would be
+  // inherited by every page and point all of them at the home page.
   // No og:url here: every page would inherit the home URL. Link previews use the shared URL.
   openGraph: {
     title: PRODUCT_TITLE,
