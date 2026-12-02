@@ -16,6 +16,14 @@ import { webMcpBootstrapScript } from "../constants/webmcp";
 
 const siteOrigin = SITE_ORIGIN;
 
+// Link card image for X and other link previews (served from public/og).
+const shareImage = {
+  url: "/og/nayori-og-1200x630.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Nayori: verifiable commerce for AI agents on Bitcoin.",
+};
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -40,17 +48,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // No og:url here: every page would inherit the home URL. Link previews use the shared URL.
   openGraph: {
     title: PRODUCT_TITLE,
     description: PRODUCT_DESCRIPTION,
-    url: siteOrigin,
     siteName: PRODUCT_FULL_NAME,
     type: "website",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: PRODUCT_TITLE,
     description: PRODUCT_DESCRIPTION,
+    images: [shareImage],
   },
   creator: COMPANY_NAME,
   publisher: COMPANY_NAME,
